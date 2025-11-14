@@ -1,0 +1,54 @@
+[
+  {
+    "id": 1,
+    "expected_answer": "Bảng OHLCV 10 ngày gần nhất của HPG với các cột: time, open, high, low, close, volume"
+  },
+  {
+    "id": 2,
+    "expected_answer": "Bảng giá đóng cửa VCB từ 2025-11-01 đến nay"
+  },
+  {
+    "id": 3,
+    "expected_answer": "Mã có giá mở cửa thấp nhất trong 3 mã BID, TCB, VCB"
+  },
+  {
+    "id": 4,
+    "expected_answer": "Tổng khối lượng giao dịch VIC trong 7 ngày gần nhất"
+  },
+  {
+    "id": 5,
+    "expected_answer": "So sánh khối lượng VIC và HPG trong 14 ngày"
+  },
+  {
+    "id": 6,
+    "expected_answer": "Danh sách cổ đông lớn của VCB"
+  },
+  {
+    "id": 7,
+    "expected_answer": "Danh sách ban lãnh đạo VCB"
+  },
+  {
+    "id": 8,
+    "expected_answer": "Danh sách công ty con của VCB"
+  },
+  {
+    "id": 9,
+    "expected_answer": "Tên các lãnh đạo VCB"
+  },
+  {
+    "id": 10,
+    "expected_answer": "Bảng SMA9 của VIC trong 14 ngày"
+  },
+  {
+    "id": 11,
+    "expected_answer": "Bảng SMA9 và SMA20 của VIC trong 60 ngày"
+  },
+  {
+    "id": 12,
+    "expected_answer": "Bảng RSI14 của TCB trong 7 ngày với khung 1 phút"
+  },
+  {
+    "id": 13,
+    "expected_answer": "Bảng SMA9 và SMA20 của TCB từ đầu tháng 11"
+  }
+]
