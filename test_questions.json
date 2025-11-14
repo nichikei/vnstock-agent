@@ -1,73 +1,73 @@
 [
   {
     "id": 1,
-    "question": "Lấy dữ liệu OHLCV 10 ngày gần nhất HPG?",
+    "question": "Cho tôi dữ liệu OHLCV 10 ngày gần nhất của HPG",
     "category": "historical_data",
-    "description": "Test lấy dữ liệu OHLCV 10 ngày"
+    "description": "Test lấy dữ liệu lịch sử OHLCV 10 ngày"
   },
   {
     "id": 2,
-    "question": "Lấy giá đóng của mã VCB từ đầu tháng 11 theo khung 1d?",
+    "question": "Giá đóng cửa của VCB từ đầu tháng 11 đến nay theo khung 1 ngày",
     "category": "historical_data",
     "description": "Test lấy giá đóng cửa từ đầu tháng"
   },
   {
     "id": 3,
-    "question": "Trong các mã BID, TCB và VCB mã nào có giá mở cửa thấp nhất trong 10 ngày qua?",
-    "category": "comparison",
-    "description": "Test so sánh giá mở cửa nhiều mã"
+    "question": "So sánh giá mở cửa thấp nhất trong 10 ngày qua của 3 mã BID, TCB, VCB. Mã nào thấp nhất?",
+    "category": "historical_data",
+    "description": "Test so sánh giá giữa nhiều mã"
   },
   {
     "id": 4,
-    "question": "Tổng khối lượng giao dịch (volume) của mã VIC trong vòng 1 tuần gần đây",
-    "category": "calculation",
-    "description": "Test tính tổng volume"
-  },
-  {
-    "id": 5,
-    "question": "So sánh khối lượng giao dịch của VIC với HPG trong 2 tuần gần đây",
-    "category": "comparison",
-    "description": "Test so sánh volume 2 mã"
-  },
-  {
-    "id": 6,
-    "question": "Danh sách cổ đông lớn của VCB",
+    "question": "Cho tôi biết danh sách cổ đông lớn của VCB",
     "category": "company_info",
     "description": "Test lấy thông tin cổ đông"
   },
   {
-    "id": 7,
-    "question": "Danh sách ban lãnh đạo đang làm việc của VCB",
+    "id": 5,
+    "question": "Ban lãnh đạo của HPG gồm những ai?",
     "category": "company_info",
     "description": "Test lấy thông tin ban lãnh đạo"
   },
   {
-    "id": 8,
-    "question": "Các công ty con thuộc VCB",
+    "id": 6,
+    "question": "VCB có bao nhiêu công ty con và công ty liên kết?",
     "category": "company_info",
-    "description": "Test lấy thông tin công ty con"
+    "description": "Test đếm số công ty con"
+  },
+  {
+    "id": 7,
+    "question": "Liệt kê tên các công ty con của FPT",
+    "category": "company_info",
+    "description": "Test liệt kê công ty con"
+  },
+  {
+    "id": 8,
+    "question": "Tổng khối lượng giao dịch của VCB trong 5 ngày gần nhất là bao nhiêu?",
+    "category": "historical_data",
+    "description": "Test tính tổng khối lượng"
   },
   {
     "id": 9,
-    "question": "Lấy cho tôi toàn bộ tên các lãnh đạo đang làm việc của VCB",
-    "category": "company_info",
-    "description": "Test lấy danh sách tên lãnh đạo"
+    "question": "Giá cao nhất và thấp nhất của HPG trong tháng 10/2025",
+    "category": "historical_data",
+    "description": "Test tìm giá cao nhất/thấp nhất trong tháng"
   },
   {
     "id": 10,
-    "question": "Tính cho tôi SMA9 của mã VIC trong 2 tuần với timeframe 1d",
-    "category": "technical_indicator",
-    "description": "Test tính SMA9"
+    "question": "Mã nào trong 3 mã VCB, TCB, BID có giá đóng cửa cao nhất ngày hôm qua?",
+    "category": "historical_data",
+    "description": "Test so sánh giá đóng cửa ngày hôm qua"
   },
   {
     "id": 11,
-    "question": "Tính cho tôi SMA9 và SMA20 của mã VIC trong 2 tháng với timeframe 1d",
+    "question": "Tính SMA20 của VCB trong 30 ngày gần nhất",
     "category": "technical_indicator",
-    "description": "Test tính nhiều SMA"
+    "description": "Test tính SMA20 cho 30 ngày"
   },
   {
     "id": 12,
-    "question": "Tính cho tôi RSI14 của TCB trong 1 tuần với timeframe 1m",
+    "question": "Tính RSI14 của TCB trong 1 ngày gần nhất với timeframe 1m",
     "category": "technical_indicator",
     "description": "Test tính RSI với timeframe 1 phút"
   },

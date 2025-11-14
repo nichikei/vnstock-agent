@@ -98,8 +98,10 @@ CRITICAL NOTES:
 - If tool errors, report briefly: "Lỗi: [error description]\""""
 
 # Khởi tạo LLM (Google Gemini)
+# Sử dụng gemini-1.5-flash: nhanh, rẻ, đủ chính xác cho task này
+# Free tier: 1500 requests/day (vs 50/day của 2.5-pro)
 llm = ChatGoogleGenerativeAI(
-    model="gemini-2.5-pro",  
+    model="gemini-2.5-flash",  
     google_api_key=GOOGLE_API_KEY,
     temperature=0.0,
     convert_system_message_to_human=True

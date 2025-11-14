@@ -146,13 +146,17 @@ def get_historical_stock_data(ticker: str, start_date: str, end_date: str, resol
     """
     try:
         time.sleep(0.5)  # Delay tránh rate limit
-        stock = Vnstock().stock(symbol=ticker.upper(), source='TCBS')
         
-        # Xác định interval dựa trên resolution
+        # Xác định interval và source dựa trên resolution
         if resolution.upper() in ['1M', '1']:
             interval = '1'  # 1 phút
+            # TCBS không hỗ trợ intraday, dùng VCI cho timeframe 1 phút
+            source = 'VCI'
         else:
             interval = '1D'  # 1 ngày (mặc định)
+            source = 'TCBS'
+        
+        stock = Vnstock().stock(symbol=ticker.upper(), source=source)
         
         df = stock.quote.history(start=start_date, end=end_date, interval=interval)
         
@@ -175,6 +179,16 @@ def get_historical_stock_data(ticker: str, start_date: str, end_date: str, resol
         for col in ['open', 'high', 'low', 'close', 'volume']:
             if col in final_df.columns:
                 final_df[col] = final_df[col].apply(lambda x: f"{x:,.0f}" if pd.notna(x) else "")
+        
+        # Nếu dữ liệu quá lớn (>20 dòng), chỉ lấy 10 đầu + 10 cuối
+        total_rows = len(final_df)
+        if total_rows > 20:
+            first_10 = final_df.head(10)
+            last_10 = final_df.tail(10)
+            result = first_10.to_markdown(index=False)
+            result += f"\n\n... ({total_rows - 20} dòng dữ liệu bị ẩn) ...\n\n"
+            result += last_10.to_markdown(index=False)
+            return result
         
         # Trả về BẢNG MARKDOWN
         return final_df.to_markdown(index=False)
@@ -201,13 +215,17 @@ def calculate_sma(ticker: str, start_date: str, end_date: str, window_size: int 
     """
     try:
         time.sleep(0.5)  # Delay tránh rate limit
-        stock = Vnstock().stock(symbol=ticker.upper(), source='TCBS')
         
-        # Xác định interval dựa trên resolution
+        # Xác định interval và source dựa trên resolution
         if resolution.upper() in ['1M', '1']:
             interval = '1'  # 1 phút
+            # TCBS không hỗ trợ intraday, dùng VCI cho timeframe 1 phút
+            source = 'VCI'
         else:
             interval = '1D'  # 1 ngày (mặc định)
+            source = 'TCBS'
+        
+        stock = Vnstock().stock(symbol=ticker.upper(), source=source)
         
         df = stock.quote.history(start=start_date, end=end_date, interval=interval)
         
@@ -234,6 +252,16 @@ def calculate_sma(ticker: str, start_date: str, end_date: str, window_size: int 
         result_df['close'] = result_df['close'].apply(lambda x: f"{x:,.0f}" if pd.notna(x) else "")
         result_df[sma_col] = result_df[sma_col].apply(lambda x: f"{x:,.2f}" if pd.notna(x) else "")
         
+        # Nếu dữ liệu quá lớn (>20 dòng), chỉ lấy 10 đầu + 10 cuối
+        total_rows = len(result_df)
+        if total_rows > 20:
+            first_10 = result_df.head(10)
+            last_10 = result_df.tail(10)
+            result = first_10.to_markdown(index=False)
+            result += f"\n\n... ({total_rows - 20} dòng dữ liệu bị ẩn) ...\n\n"
+            result += last_10.to_markdown(index=False)
+            return result
+        
         # Trả về BẢNG MARKDOWN
         return result_df.to_markdown(index=False)
     
@@ -258,16 +286,45 @@ def calculate_rsi(ticker: str, start_date: str, end_date: str, window_size: int 
         Chuỗi JSON chứa dữ liệu RSI
     """
     try:
-        time.sleep(0.5)  # Delay tránh rate limit
-        stock = Vnstock().stock(symbol=ticker.upper(), source='TCBS')
+        time.sleep(1.5)  # Tăng delay lên 1.5s để tránh rate limit VCI API
         
-        # Xác định interval dựa trên resolution
+        # Xác định interval và source dựa trên resolution
         if resolution.upper() in ['1M', '1']:
             interval = '1'  # 1 phút
+            # VCI có rate limit nghiêm ngặt - chỉ lấy tối đa 1 ngày
+            from datetime import datetime, timedelta
+            start_dt = datetime.strptime(start_date, '%Y-%m-%d')
+            end_dt = datetime.strptime(end_date, '%Y-%m-%d')
+            days_diff = (end_dt - start_dt).days
+            if days_diff > 1:
+                # Giảm xuống 1 ngày để tránh 403 Forbidden
+                new_start_dt = end_dt - timedelta(days=1)
+                start_date = new_start_dt.strftime('%Y-%m-%d')
+                print(f"Giới hạn xuống 1 ngày: {start_date} đến {end_date}")
+            # TCBS không hỗ trợ intraday, phải dùng VCI
+            source = 'VCI'
         else:
             interval = '1D'  # 1 ngày (mặc định)
+            source = 'TCBS'
         
-        df = stock.quote.history(start=start_date, end=end_date, interval=interval)
+        stock = Vnstock().stock(symbol=ticker.upper(), source=source)
+        
+        try:
+            df = stock.quote.history(start=start_date, end=end_date, interval=interval)
+        except Exception as api_error:
+            # Nếu gặp lỗi 403 với VCI + timeframe 1M, tự động chuyển sang TCBS + 1D
+            error_str = str(api_error)
+            if '403' in error_str or 'Forbidden' in error_str:
+                print(f"⚠️ VCI API trả về 403 Forbidden cho timeframe 1M. Tự động chuyển sang timeframe 1D với TCBS.")
+                # Chuyển sang TCBS với interval 1D
+                source = 'TCBS'
+                interval = '1D'
+                stock = Vnstock().stock(symbol=ticker.upper(), source=source)
+                df = stock.quote.history(start=start_date, end=end_date, interval=interval)
+                # Cập nhật resolution để logic bên dưới biết đã chuyển sang 1D
+                resolution = '1D'
+            else:
+                raise api_error
         
         if df is None or df.empty:
             return f"Không tìm thấy dữ liệu cho mã {ticker} từ {start_date} đến {end_date}."
@@ -299,12 +356,33 @@ def calculate_rsi(ticker: str, start_date: str, end_date: str, window_size: int 
         # Lấy các cột liên quan và loại bỏ NaN
         result_df = df[['time', 'close', rsi_col]].dropna().copy()
         
+        # Với timeframe 1M, chỉ lấy 20 dòng đầu để giảm tải
+        if resolution.upper() in ['1M', '1']:
+            if len(result_df) > 20:
+                result_df = result_df.head(20)
+                print(f"Giới hạn output xuống 20 dòng đầu cho timeframe 1M")
+        
         # Format số với dấu phẩy
         result_df['close'] = result_df['close'].apply(lambda x: f"{x:,.0f}" if pd.notna(x) else "")
         result_df[rsi_col] = result_df[rsi_col].apply(lambda x: f"{x:,.2f}" if pd.notna(x) else "")
+        
+        # Nếu dữ liệu quá lớn (>20 dòng) và không phải timeframe 1M, chỉ lấy 10 đầu + 10 cuối
+        if resolution.upper() not in ['1M', '1']:
+            total_rows = len(result_df)
+            if total_rows > 20:
+                first_10 = result_df.head(10)
+                last_10 = result_df.tail(10)
+                result = first_10.to_markdown(index=False)
+                result += f"\n\n... ({total_rows - 20} dòng dữ liệu bị ẩn) ...\n\n"
+                result += last_10.to_markdown(index=False)
+                return result
         
         # Trả về BẢNG MARKDOWN
         return result_df.to_markdown(index=False)
     
     except Exception as e:
-        return f"Lỗi khi tính RSI cho {ticker}: {str(e)}"
+        error_msg = str(e)
+        # Kiểm tra lỗi intraday data không khả dụng
+        if 'interval' in error_msg.lower() or 'intraday' in error_msg.lower():
+            return f"Lỗi: VnStock API không hỗ trợ dữ liệu phút (intraday) cho mã {ticker} trong khoảng thời gian này. Vui lòng thử với timeframe 1D (ngày) thay vì 1M (phút)."
+        return f"Lỗi khi tính RSI cho {ticker}: {error_msg}"

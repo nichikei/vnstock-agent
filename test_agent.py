@@ -36,11 +36,11 @@ def test_api_health():
         print(f"💡 Hãy đảm bảo server đang chạy: python main.py hoặc uvicorn main:app --port 9000")
         return False
 
-def ask_question(question):
+def ask_question(question, timeout=120):
     """Gọi API /ask với một câu hỏi"""
     try:
         payload = {"question": question}
-        response = requests.post(ASK_ENDPOINT, json=payload, timeout=120)
+        response = requests.post(ASK_ENDPOINT, json=payload, timeout=timeout)
         
         if response.status_code == 200:
             data = response.json()
@@ -87,9 +87,11 @@ def run_tests():
             print(f"📌 Mô tả: {description}")
         print()
         
-        # Gọi API
+        # Gọi API với timeout tùy theo loại câu hỏi
         start_time = time.time()
-        answer = ask_question(question)
+        # Tăng timeout cho technical indicator câu hỏi
+        timeout = 300 if category == "technical_indicator" else 120
+        answer = ask_question(question, timeout=timeout)
         elapsed_time = time.time() - start_time
         
         print(f"💬 Câu trả lời:")

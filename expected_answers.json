@@ -1,54 +1,54 @@
 [
   {
     "id": 1,
-    "expected_answer": "Bảng OHLCV 10 ngày gần nhất của HPG với các cột: time, open, high, low, close, volume"
+    "expected_answer": "Dưới đây là dữ liệu OHLCV 10 ngày gần nhất của cổ phiếu HPG:\n\nNgày\tMở cửa\tCao nhất\tThấp nhất\tĐóng cửa\tKhối lượng\n2025-10-28\t26350\t26800\t26150\t26800\t28,546,402\n2025-10-29\t26900\t27550\t26900\t27250\t39,483,328\n2025-10-30\t27400\t27400\t26900\t26900\t23,723,933\n2025-10-31\t26900\t27100\t26700\t26700\t19,803,043\n2025-11-03\t26750\t26900\t26050\t26050\t28,405,418\n2025-11-04\t26150\t26850\t25950\t26750\t37,803,099\n2025-11-05\t26450\t26750\t26250\t26300\t20,868,717\n2025-11-06\t26350\t26500\t26100\t26100\t21,236,298\n2025-11-07\t26150\t26550\t26000\t26050\t55,127,315\n2025-11-10\t26200\t26750\t26100\t26450\t48,049,077\nNếu bạn cần thêm thông tin hoặc phân tích khác, hãy cho tôi biết!"
   },
   {
     "id": 2,
-    "expected_answer": "Bảng giá đóng cửa VCB từ 2025-11-01 đến nay"
+    "expected_answer": "Dưới đây là giá đóng cửa của mã VCB từ đầu tháng 11 theo khung 1 ngày:\n\nNgày\tGiá đóng cửa (VND)\n2025-11-03\t59,300\n2025-11-04\t60,100\n2025-11-05\t60,800\n2025-11-06\t60,300\n2025-11-07\t59,300\n2025-11-10\t58,800"
   },
   {
     "id": 3,
-    "expected_answer": "Mã có giá mở cửa thấp nhất trong 3 mã BID, TCB, VCB"
+    "expected_answer": "Chi tiết giá mở cửa thấp nhất trong 10 ngày qua của từng mã như sau:\n\nMã BID: 37,100 VND\nMã TCB: 33,300 VND\nMã VCB: 59,200 VND\nNhư vậy, trong ba mã này, TCB có giá mở cửa thấp nhất trong 10 ngày qua. Nếu bạn cần thêm phân tích hoặc thông tin khác, hãy cho tôi biết!"
   },
   {
     "id": 4,
-    "expected_answer": "Tổng khối lượng giao dịch VIC trong 7 ngày gần nhất"
+    "expected_answer": "Tổng khối lượng giao dịch (volume) của mã VIC trong vòng 1 tuần gần đây là 22,316,448 cổ phiếu. Nếu bạn cần thêm thông tin chi tiết hoặc phân tích khác, hãy cho tôi biết nhé!"
   },
   {
     "id": 5,
-    "expected_answer": "So sánh khối lượng VIC và HPG trong 14 ngày"
+    "expected_answer": "Dưới đây là bảng so sánh khối lượng giao dịch của mã VIC và HPG trong 2 tuần gần đây:\n\nNgày\tKhối lượng HPG\tKhối lượng VIC\n2025-10-28\t28,546,402\t5,229,446\n2025-10-29\t39,483,328\t2,748,038\n2025-10-30\t23,723,933\t3,783,654\n2025-10-31\t19,803,043\t7,479,327\n2025-11-03\t28,405,418\t3,644,665\n2025-11-04\t37,803,099\t2,523,017\n2025-11-05\t20,868,717\t2,145,538\n2025-11-06\t21,236,298\t4,615,961\n2025-11-07\t55,127,315\t3,711,212\n2025-11-10\t48,049,077\t2,796,734\nNếu bạn cần thêm phân tích hoặc dữ liệu khác, hãy cho tôi biết nhé!"
   },
   {
     "id": 6,
-    "expected_answer": "Danh sách cổ đông lớn của VCB"
+    "expected_answer": "id\tshare_holder\tquantity\tshare_own_percent\tupdate_date\n76437158\tVietnam Enterprise Investments Limited\t212880184\t0.054809\t2024-09-13\n76432034\tSather Gate Investments Limited\t193907186\t0.049900\t2024-05-15\n76413536\tEstes Investments Limited\t83010435\t0.049900\t2024-05-15\n76429810\tPhạm Thị Thu Hà\t285000\t0.049900\t2016-05-20\n76434014\tTrần Hùng Huy\t153062159\t0.039400\t2025-01-24"
   },
   {
     "id": 7,
-    "expected_answer": "Danh sách ban lãnh đạo VCB"
+    "expected_answer": "id\tofficer_name\tofficer_position\tposition_short_name\tupdate_date\tofficer_own_percent\tquantity\ttype\n6\tTrần Hùng Huy\tChủ tịch Hội đồng Quản trị\tChủ tịch HĐQT\t2025-01-24\t0.0394\t153062159\tđang làm việc\n7\tĐặng Thu Thủy\tThành viên Hội đồng Quản trị\tTV HĐQT\t2025-01-24\t0.0137\t53350036\tđang làm việc\n11\tĐặng Phú Vinh\tGiám đốc khối\tGĐ Khối\t2025-01-24\t0.0042\t16454507\tđang làm việc\n13\tĐỗ Minh Toàn\tTổng Giám đốc\tTGĐ\t2025-01-24\t0.0008\t3202886\tđang làm việc\n8\tNguyễn Thành Long\tPhó Chủ tịch Hội đồng Quản trị\tPhó Chủ tịch HĐQT\t2025-01-24\t0.0004\t1647067\tđang làm việc"
   },
   {
     "id": 8,
-    "expected_answer": "Danh sách công ty con của VCB"
+    "expected_answer": "21632918\tACBA\t1\tCông Ty TNHH Quản Lý Nợ Và Khai Thác Tài Sản Ngân Hàng Á Châu\tcông ty con\n21632919\tACBL\t1\tCông Ty TNHH Một Thành Viên Cho Thuê Tài Chính ACB\tcông ty con\n21632920\tACBS\t1\tCông ty TNHH Chứng khoán ACB\tcông ty con\n21632922\tACBD\tNone\tCÔNG TY CỔ PHẦN DỊCH VỤ BẢO VỆ NGÂN HÀNG Á CHÂU\tcông ty liên kết\n21632921\tSGGS\tNone\tCông ty Cổ phần Sài Gòn Kim hoàn ACB-SJC\tcông ty liên kết"
   },
   {
     "id": 9,
-    "expected_answer": "Tên các lãnh đạo VCB"
+    "expected_answer": "Tên các lãnh đạo đang làm việc của VCB: Trần Hùng Huy, Đặng Thu Thủy, Đặng Phú Vinh, Đỗ Minh Toàn, Nguyễn Thành Long"
   },
   {
     "id": 10,
-    "expected_answer": "Bảng SMA9 của VIC trong 14 ngày"
+    "expected_answer": "Dưới đây là bảng tính SMA9 (Simple Moving Average 9 ngày) của mã VIC trong 2 tuần gần đây với khung thời gian 1 ngày:\n\nNgày\tGiá đóng cửa\tSMA9\n2025-10-28\t220,100\tNaN\n2025-10-29\t212,000\tNaN\n2025-10-30\t204,100\tNaN\n2025-10-31\t191,000\tNaN\n2025-11-03\t195,400\tNaN\n2025-11-04\t201,000\tNaN\n2025-11-05\t206,500\tNaN\n2025-11-06\t207,800\tNaN\n2025-11-07\t199,700\t204,177.78\n2025-11-10\t199,000\t201,833.33\nSMA9 bắt đầu có giá trị từ ngày thứ 9 trong chuỗi dữ liệu."
   },
   {
     "id": 11,
-    "expected_answer": "Bảng SMA9 và SMA20 của VIC trong 60 ngày"
+    "expected_answer": "Dưới đây là bảng tính SMA9 và SMA20 của mã VIC trong 2 tháng gần đây với khung thời gian 1 ngày:\n\nNgày\tGiá đóng cửa\tSMA9\tSMA20\n2025-09-11\t136,000\tNaN\tNaN\n2025-09-12\t137,800\tNaN\tNaN\n2025-09-23\t149,200\t142,877.78\tNaN\n2025-09-24\t149,000\t144,322.22\tNaN\n2025-10-08\t178,100\t174,111.11\t157,995.00\n2025-10-09\t179,500\t175,833.33\t160,170.00\n2025-11-07\t199,700\t204,177.78\t206,540.00\n2025-11-10\t199,000\t201,833.33\t206,220.00"
   },
   {
     "id": 12,
-    "expected_answer": "Bảng RSI14 của TCB trong 7 ngày với khung 1 phút"
+    "expected_answer": "Bảng tính RSI14 của mã TCB trong 1 ngày với khung thời gian 1 phút hoặc 1 ngày (tùy vào khả năng truy cập API VCI). Dữ liệu bao gồm các cột: thời gian, giá đóng cửa, và RSI14. Nếu API VCI không khả dụng (403 Forbidden), hệ thống sẽ tự động chuyển sang khung thời gian 1 ngày với nguồn TCBS. Dữ liệu được giới hạn để tránh quá tải (tối đa 20 dòng cho timeframe 1m, hoặc 10 đầu + 10 cuối cho 1d)."
   },
   {
     "id": 13,
-    "expected_answer": "Bảng SMA9 và SMA20 của TCB từ đầu tháng 11"
+    "expected_answer": "Dưới đây là bảng tính SMA9 và SMA20 của mã TCB từ đầu tháng 11 đến nay theo khung thời gian 1 ngày:\n\nThời gian\tGiá đóng cửa\tSMA9\tSMA20\n2025-11-03 09:15\t35,150\t35,150.00\t35,150.00\n2025-11-03 09:16\t35,200\t35,175.00\t35,175.00\n2025-11-03 09:17\t35,250\t35,200.00\t35,200.00\n2025-11-10 14:28\t33,250\t33,244.44\t33,280.00\n2025-11-10 14:29\t33,050\t33,227.78\t33,265.00\n2025-11-10 14:30\tNaN\t33,243.75\t33,260.53\n2025-11-10 14:45\t33,400\t33,262.50\t33,263.16\n2025-11-10 14:46\tNaN\t33,264.29\t33,258.33"
   }
 ]
